@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 249 247;
+  --bg-soft: 241 240 245;
+  --surface: 255 255 255;
+  --surface-raised: 255 255 255;
+  --line: 20 18 30;
+  --line-alpha: 0.09;
+  --ink: 22 21 28;
+  --ink-muted: 91 88 102;
+  --ink-faint: 147 144 156;
+  --accent: 109 90 224;
+  --accent-gold: 156 122 62;
+}
+
+html.dark {
+  --bg: 8 8 12;
+  --bg-soft: 13 13 19;
+  --surface: 18 18 24;
+  --surface-raised: 23 23 31;
+  --line: 255 255 255;
+  --line-alpha: 0.08;
+  --ink: 245 243 239;
+  --ink-muted: 167 163 176;
+  --ink-faint: 110 107 120;
+  --accent: 156 135 255;
+  --accent-gold: 212 175 106;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-void text-ink font-body antialiased transition-colors duration-300;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(139,124,246,0.10), transparent 55%),
+      radial-gradient(circle at 85% 20%, rgba(212,175,106,0.06), transparent 50%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.35);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-surface/70 border border-line backdrop-blur-xl;
+  }
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.22em] uppercase text-accent;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-violet-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-violet-600 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-semibold text-ink transition-all hover:border-accent/60 hover:text-accent;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-void transition-all hover:bg-gold-300 hover:-translate-y-0.5 active:translate-y-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

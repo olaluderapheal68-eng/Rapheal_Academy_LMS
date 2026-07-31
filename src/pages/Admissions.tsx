@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PageHero from '@/components/PageHero'
+import AdmissionExamFlow from '@/components/AdmissionExamFlow'
 
 const requirements = [
   'Completed application form',
@@ -40,10 +41,20 @@ const faqs = [
 ]
 
 export default function Admissions() {
-  const [submitted, setSubmitted] = useState(false)
+  const [applicant, setApplicant] = useState<{ name: string; division: string } | null>(null)
+  const [name, setName] = useState('')
+  const [division, setDivision] = useState('')
+
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
+    if (!name.trim() || !division) return
+    setApplicant({ name, division })
+  }
+
+  const restart = () => {
+    setApplicant(null)
+    setName('')
+    setDivision('')
   }
 
   return (
@@ -119,20 +130,28 @@ export default function Admissions() {
         <div className="mx-auto max-w-2xl px-6 py-20 lg:px-10 lg:py-24">
           <span className="eyebrow">Start your application</span>
           <h2 className="mt-3 font-display text-3xl text-ink">Apply now</h2>
-          {submitted ? (
-            <div className="glass mt-8 rounded-2xl p-8 text-center">
-              <p className="font-display text-xl text-ink">Application received</p>
-              <p className="mt-2 text-sm text-ink-muted">
-                We&rsquo;ll email you within 2 working days to schedule the entrance assessment.
-              </p>
+          {applicant ? (
+            <div className="mt-8">
+              <AdmissionExamFlow applicant={applicant} onRestart={restart} />
             </div>
           ) : (
             <form onSubmit={onSubmit} className="mt-8 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <input required placeholder="Child's full name" className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none" />
+                <input
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Child's full name"
+                  className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none"
+                />
                 <input required type="date" aria-label="Date of birth" className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none" />
               </div>
-              <select required defaultValue="" className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink focus:outline-none">
+              <select
+                required
+                value={division}
+                onChange={(e) => setDivision(e.target.value)}
+                className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink focus:outline-none"
+              >
                 <option value="" disabled>Applying for division…</option>
                 <option>Nursery</option>
                 <option>Primary</option>
@@ -144,6 +163,10 @@ export default function Admissions() {
                 <input required type="tel" placeholder="Phone number" className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none" />
               </div>
               <button type="submit" className="btn-primary w-full sm:w-auto">Submit application</button>
+              <p className="font-mono text-[11px] text-ink-faint">
+                Choosing Primary, Secondary or College schedules a real timed entrance exam next — set by the
+                subject teacher for that division.
+              </p>
             </form>
           )}
         </div>

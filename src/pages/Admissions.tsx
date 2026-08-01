@@ -29,9 +29,9 @@ const tuition = [
 ]
 
 const forms = [
-  { name: 'Application Form (PDF)', size: '210 KB' },
-  { name: 'Medical & Immunization Form (PDF)', size: '180 KB' },
-  { name: 'Tuition Payment Schedule (PDF)', size: '140 KB' },
+  { name: 'Application Form (PDF)', size: '3 KB', href: '/downloads/application-form.pdf' },
+  { name: 'Medical & Immunization Form (PDF)', size: '3 KB', href: '/downloads/medical-immunization-form.pdf' },
+  { name: 'Tuition Payment Schedule (PDF)', size: '3 KB', href: '/downloads/tuition-payment-schedule.pdf' },
 ]
 
 const faqs = [
@@ -117,10 +117,18 @@ export default function Admissions() {
         <h2 className="mt-3 font-display text-3xl text-ink sm:text-4xl">Paperwork, ready in advance</h2>
         <div className="mt-8 space-y-3">
           {forms.map((f) => (
-            <div key={f.name} className="flex items-center justify-between rounded-xl border border-line px-6 py-4">
+            <a
+              key={f.name}
+              href={f.href}
+              download
+              className="flex items-center justify-between rounded-xl border border-line px-6 py-4 transition-colors hover:border-accent/40"
+            >
               <span className="text-sm text-ink">{f.name}</span>
-              <span className="font-mono text-xs text-ink-faint">{f.size}</span>
-            </div>
+              <span className="flex items-center gap-3">
+                <span className="font-mono text-xs text-ink-faint">{f.size}</span>
+                <span className="rounded-full border border-accent/40 px-3 py-1 font-mono text-[11px] text-accent">Download</span>
+              </span>
+            </a>
           ))}
         </div>
       </section>

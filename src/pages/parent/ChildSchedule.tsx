@@ -1,22 +1,20 @@
 import { useState } from 'react'
 import PortalPage from '@/components/PortalPage'
+import { children, scheduleByChild } from '@/lib/children'
 
-const children = ['Tunde Adebayo (SS1A)', 'Ngozi Adebayo (Primary 4)']
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
-const periods = [
-  { time: '8:00 – 8:45', classes: ['Mathematics', 'English', 'Biology', 'Mathematics', 'Chemistry'] },
-  { time: '8:45 – 9:30', classes: ['English', 'Mathematics', 'Chemistry', 'Physics', 'English'] },
-  { time: '9:45 – 10:30', classes: ['Physics', 'Biology', 'Mathematics', 'English', 'Literature'] },
-]
 
 export default function ChildSchedule() {
-  const [child, setChild] = useState(children[0])
+  const [childId, setChildId] = useState(children[0].id)
+  const child = children.find((c) => c.id === childId)!
+  const periods = scheduleByChild[childId]
+
   return (
     <PortalPage roleLabel="Parent" backTo="/parent" eyebrow="Schedule" title="Class schedule">
       <div className="mb-6 flex flex-wrap gap-2">
         {children.map((c) => (
-          <button key={c} onClick={() => setChild(c)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${child === c ? 'border-accent bg-accent text-white' : 'border-line text-ink-muted hover:text-ink'}`}>
-            {c}
+          <button key={c.id} onClick={() => setChildId(c.id)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${childId === c.id ? 'border-accent bg-accent text-white' : 'border-line text-ink-muted hover:text-ink'}`}>
+            {c.name} ({c.classLabel})
           </button>
         ))}
       </div>
@@ -40,6 +38,7 @@ export default function ChildSchedule() {
           </tbody>
         </table>
       </div>
+      <p className="mt-4 font-mono text-xs text-ink-faint">Showing {child.name}&rsquo;s timetable · {child.classLabel}</p>
     </PortalPage>
   )
 }

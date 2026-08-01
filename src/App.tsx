@@ -38,6 +38,7 @@ import TeacherExams from '@/pages/teacher/Exams'
 import TeacherExamBuilder from '@/pages/teacher/ExamBuilder'
 import TeacherAssignments from '@/pages/teacher/Assignments'
 import TeacherAttendance from '@/pages/teacher/Attendance'
+import TeacherMessages from '@/pages/teacher/Messages'
 import TeacherClassTools from '@/pages/teacher/ClassTools'
 import TeacherProfile from '@/pages/teacher/Profile'
 
@@ -125,6 +126,7 @@ const dashboardGroups: DashboardGroup[] = [
       '/teacher/exams/create': <TeacherExamBuilder />,
       '/teacher/assignments': <TeacherAssignments />,
       '/teacher/attendance': <TeacherAttendance />,
+      '/teacher/messages': <TeacherMessages />,
       '/teacher/class-tools': <TeacherClassTools />,
       '/teacher/profile': <TeacherProfile />,
     },

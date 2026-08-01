@@ -5,6 +5,8 @@ import App from './App'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { AuthProvider } from '@/context/AuthContext'
 import { ExamProvider } from '@/context/ExamContext'
+import { AssignmentProvider } from '@/context/AssignmentContext'
+import { MessageProvider } from '@/context/MessageContext'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -12,9 +14,13 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <ThemeProvider>
       <AuthProvider>
         <ExamProvider>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
+          <AssignmentProvider>
+            <MessageProvider>
+              <BrowserRouter>
+                <App />
+              </BrowserRouter>
+            </MessageProvider>
+          </AssignmentProvider>
         </ExamProvider>
       </AuthProvider>
     </ThemeProvider>

@@ -1,22 +1,21 @@
 import { useState } from 'react'
 import PortalPage from '@/components/PortalPage'
+import { usePersistentState } from '@/lib/usePersistentState'
+import { rosters, classNames } from '@/lib/rosters'
 
 type Mark = 'Present' | 'Absent' | 'Late'
-const classes = ['SS1A', 'SS2B', 'SS3A']
-const rosters: Record<string, string[]> = {
-  SS1A: ['Tunde Adebayo', 'Chioma Eze', 'Emeka Chukwu', 'Grace Momoh', 'Yusuf Bello'],
-  SS2B: ['Ifeoma Nwachukwu', 'David Okafor', 'Halima Sani', 'Peter Nnamdi'],
-  SS3A: ['Amaka Obi', 'Blessing Uche', 'Segun Adeyinka'],
-}
+const classes = classNames
 
 export default function TeacherAttendance() {
-  const [cls, setCls] = useState('SS1A')
-  const [marks, setMarks] = useState<Record<string, Mark>>({})
+  const [cls, setCls] = useState(classes[0])
+  const [allMarks, setAllMarks] = usePersistentState<Record<string, Record<string, Mark>>>('rapheal_attendance_v1', {})
   const [saved, setSaved] = useState(false)
 
   const roster = rosters[cls]
+  const marks = allMarks[cls] ?? {}
+
   const set = (name: string, m: Mark) => {
-    setMarks((prev) => ({ ...prev, [name]: m }))
+    setAllMarks((prev) => ({ ...prev, [cls]: { ...(prev[cls] ?? {}), [name]: m } }))
     setSaved(false)
   }
 
@@ -33,7 +32,7 @@ export default function TeacherAttendance() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-2">
           {classes.map((c) => (
-            <button key={c} onClick={() => { setCls(c); setMarks({}); setSaved(false) }} className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${cls === c ? 'border-accent bg-accent text-white' : 'border-line text-ink-muted hover:text-ink'}`}>
+            <button key={c} onClick={() => { setCls(c); setSaved(false) }} className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${cls === c ? 'border-accent bg-accent text-white' : 'border-line text-ink-muted hover:text-ink'}`}>
               {c}
             </button>
           ))}

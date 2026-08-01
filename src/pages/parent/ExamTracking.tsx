@@ -1,26 +1,17 @@
 import { useState } from 'react'
 import PortalPage from '@/components/PortalPage'
-
-const children = ['Tunde Adebayo (SS1A)', 'Ngozi Adebayo (Primary 4)']
-const upcoming = [
-  { subject: 'Mathematics', date: 'Aug 04, 2026' },
-  { subject: 'Chemistry', date: 'Aug 06, 2026' },
-  { subject: 'English Language', date: 'Aug 08, 2026' },
-]
-const past = [
-  { subject: 'Biology', date: 'Jun 12, 2026', score: '84 / 100' },
-  { subject: 'Physics', date: 'Jun 10, 2026', score: '77 / 100' },
-  { subject: 'Literature', date: 'Jun 08, 2026', score: '91 / 100' },
-]
+import { children, examsByChild } from '@/lib/children'
 
 export default function ExamTracking() {
-  const [child, setChild] = useState(children[0])
+  const [childId, setChildId] = useState(children[0].id)
+  const { upcoming, past } = examsByChild[childId]
+
   return (
     <PortalPage roleLabel="Parent" backTo="/parent" eyebrow="Exam tracking" title="Exam performance overview">
       <div className="mb-6 flex flex-wrap gap-2">
         {children.map((c) => (
-          <button key={c} onClick={() => setChild(c)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${child === c ? 'border-accent bg-accent text-white' : 'border-line text-ink-muted hover:text-ink'}`}>
-            {c}
+          <button key={c.id} onClick={() => setChildId(c.id)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${childId === c.id ? 'border-accent bg-accent text-white' : 'border-line text-ink-muted hover:text-ink'}`}>
+            {c.name} ({c.classLabel})
           </button>
         ))}
       </div>

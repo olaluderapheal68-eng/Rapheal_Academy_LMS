@@ -1,19 +1,18 @@
 import { useState } from 'react'
 import PortalPage from '@/components/PortalPage'
+import { children, attendanceByChild } from '@/lib/children'
 
-const children = ['Tunde Adebayo (SS1A)', 'Ngozi Adebayo (Primary 4)']
-const weeks = [
-  ['P', 'P', 'P', 'P', 'P'],
-  ['P', 'P', 'A', 'P', 'P'],
-  ['P', 'L', 'P', 'P', 'P'],
-  ['P', 'P', 'P', 'P', 'P'],
-]
-const flat = weeks.flat()
-const rate = Math.round((flat.filter((d) => d !== 'A').length / flat.length) * 100)
 const dotStyle: Record<string, string> = { P: 'bg-accent', L: 'bg-accent-gold', A: 'border border-line' }
 
 export default function ParentAttendance() {
-  const [child, setChild] = useState(children[0])
+  const [childId, setChildId] = useState(children[0].id)
+  const child = children.find((c) => c.id === childId)!
+  const weeks = attendanceByChild[childId]
+  const flat = weeks.flat()
+  const rate = Math.round((flat.filter((d) => d !== 'A').length / flat.length) * 100)
+  const lateCount = flat.filter((d) => d === 'L').length
+  const absentCount = flat.filter((d) => d === 'A').length
+
   return (
     <PortalPage
       roleLabel="Parent"
@@ -24,8 +23,8 @@ export default function ParentAttendance() {
     >
       <div className="mb-6 flex flex-wrap gap-2">
         {children.map((c) => (
-          <button key={c} onClick={() => setChild(c)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${child === c ? 'border-accent bg-accent text-white' : 'border-line text-ink-muted hover:text-ink'}`}>
-            {c}
+          <button key={c.id} onClick={() => setChildId(c.id)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${childId === c.id ? 'border-accent bg-accent text-white' : 'border-line text-ink-muted hover:text-ink'}`}>
+            {c.name} ({c.classLabel})
           </button>
         ))}
       </div>
@@ -36,11 +35,11 @@ export default function ParentAttendance() {
           <p className="mt-1 text-xs text-ink-muted">Attendance rate</p>
         </div>
         <div className="rounded-2xl border border-line p-5 text-center">
-          <p className="font-display text-3xl text-ink">1</p>
+          <p className="font-display text-3xl text-ink">{lateCount}</p>
           <p className="mt-1 text-xs text-ink-muted">Days late</p>
         </div>
         <div className="rounded-2xl border border-line p-5 text-center">
-          <p className="font-display text-3xl text-ink">1</p>
+          <p className="font-display text-3xl text-ink">{absentCount}</p>
           <p className="mt-1 text-xs text-ink-muted">Days absent</p>
         </div>
       </div>
@@ -63,7 +62,7 @@ export default function ParentAttendance() {
         </div>
       </div>
 
-      <p className="mt-4 font-mono text-xs text-ink-faint">Last signed by Mr. Chidi Okonkwo · today, 8:12 AM</p>
+      <p className="mt-4 font-mono text-xs text-ink-faint">{child.name} · last signed by their class teacher today, 8:12 AM</p>
     </PortalPage>
   )
 }

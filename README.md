@@ -65,6 +65,48 @@ obvious next step is a real backend: swap `ExamContext`'s localStorage for
 API calls, and `AuthContext.login()` for real authentication — the UI
 already expects that shape, so it's a data-layer swap rather than a rebuild.
 
+## Recent fixes
+
+- **Everything now actually persists across a refresh, and is deletable** —
+  including the seeded demo data. Teachers, students, classes, exams (and
+  their questions), assignments, messages, attendance, seating charts, and
+  behaviour notes are all backed by `localStorage` via one shared
+  `usePersistentState` hook. Every list has a Delete button.
+- **Exams now have an approval workflow.** A teacher or admin creates an
+  exam, but it stays "Pending" — invisible to students/applicants — until an
+  **admin approves it** from `/admin/exams`. Both `/admin/exams` and
+  `/teacher/exams` can expand any exam to see its full question set.
+- **Objective vs Theory questions.** The exam builder lets a teacher mark
+  each question as Objective (MCQ, auto-graded) or Theory (free-text, human-
+  graded). `ExamRunner` renders a text box for theory questions and only
+  auto-scores the objective ones.
+- **Teacher → Class tools is fully functional now**: "Message my class"
+  sends a real message into the shared inbox, "Download roster" exports a
+  real CSV, "Seating chart" is an interactive persisted grid, "Behaviour
+  note" logs and lists real notes per student.
+- **Assignments are a shared, persistent system** (`AssignmentContext`).
+  What a teacher assigns is exactly what the student sees — and the student
+  can actually type an answer and submit it, which the teacher then grades.
+  The parent's Assignments page reads from the same store.
+- **Messaging is now genuinely shared across roles** (`MessageContext`,
+  fixed demo personas per role). A message from a parent to a teacher shows
+  up in the teacher's own Messages page and can be replied to — including a
+  brand new Teacher → Messages page that didn't exist before. There's also
+  an unread-message badge in the header (the "notification").
+- **Student → Exams** now has a **Past Questions** tab — browse every
+  approved exam's full question set for your class, untimed and ungraded,
+  separate from the timed "Available now" list.
+- **Gallery & Facilities** now show real visuals instead of blank
+  gradients — custom on-brand illustrations in the site's own palette. I
+  couldn't safely hotlink external stock photos into a downloadable
+  codebase without risking dead links, so these are drawn locally; swap the
+  markup for real campus photos under `/public/gallery` whenever you have
+  them.
+- **The three admissions forms are real, downloadable PDFs** now (in
+  `/public/downloads`, generated with reportlab) instead of inert list
+  items — Application Form, Medical & Immunization Form, Tuition Payment
+  Schedule.
+
 ## Design system
 
 - **Theme** — CSS variables in `src/index.css`, switched by a `.dark` class
@@ -79,15 +121,20 @@ already expects that shape, so it's a data-layer swap rather than a rebuild.
 src/
   components/       Navbar, Footer, PageHero, PortalHeader, PortalPage,
                      DashboardShell, ThemeToggle, SearchModal, ProtectedRoute,
-                     AdmissionExamFlow
-  context/          ThemeContext, AuthContext, ExamContext
+                     AdmissionExamFlow, ExamRunner, QuestionSetViewer,
+                     MessagesInbox, CampusIllustration
+  context/          ThemeContext, AuthContext, ExamContext,
+                     AssignmentContext, MessageContext
+  lib/              usePersistentState.ts, shuffleExam.ts, rosters.ts,
+                     children.ts (parent-portal data)
   pages/            Public pages + Login
   pages/dashboards/ Dashboard home per role
   pages/student/    Student portal's 7 inner pages
-  pages/teacher/    Teacher portal's 9 inner pages (incl. exam builder)
+  pages/teacher/    Teacher portal's 10 inner pages (builder + messages)
   pages/parent/     Parent portal's 8 inner pages
   pages/admin/      Admin portal's 14 inner pages
   router/routes.ts  Central route map — single source of truth for App.tsx
   App.tsx           Wires everything to <Routes>, incl. ProtectedRoute
-  main.tsx          Entry point — Theme/Auth/Exam providers wrap the app
+  main.tsx          Entry point — all providers wrap the app here
+public/downloads/   The three real admissions PDF forms
 ```

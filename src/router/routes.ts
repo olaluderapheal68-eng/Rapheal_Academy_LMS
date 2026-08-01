@@ -70,6 +70,7 @@ export const teacherRoutes: RouteMeta[] = [
   { path: '/teacher/exams/create', label: 'Set new exam', group: 'teacher', description: 'Build a class or entrance exam with your own questions.', built: true },
   { path: '/teacher/assignments', label: 'Assignments', group: 'teacher', description: 'Create, grade and track assignments.' , built: true },
   { path: '/teacher/attendance', label: 'Attendance', group: 'teacher', description: 'Record daily attendance.' , built: true },
+  { path: '/teacher/messages', label: 'Messages', group: 'teacher', description: 'Message students, parents and the office.', built: true },
   { path: '/teacher/class-tools', label: 'Class tools', group: 'teacher', description: 'Own-class actions only.' , built: true },
   { path: '/teacher/profile', label: 'Profile', group: 'teacher', description: 'Teacher profile.' , built: true },
 ]

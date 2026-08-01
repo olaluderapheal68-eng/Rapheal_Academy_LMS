@@ -2,22 +2,23 @@ import { useState } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PageHero from '@/components/PageHero'
+import CampusIllustration, { type CampusScene } from '@/components/CampusIllustration'
 
 const categories = ['All', 'Classrooms', 'Laboratories', 'Sports', 'Library', 'Activities'] as const
 
-const items = [
-  { cat: 'Classrooms', label: 'Primary 4 classroom' },
-  { cat: 'Laboratories', label: 'Chemistry lab practical' },
-  { cat: 'Sports', label: 'Inter-house football final' },
-  { cat: 'Library', label: 'Senior reading room' },
-  { cat: 'Activities', label: 'Cultural day parade' },
-  { cat: 'Classrooms', label: 'Nursery play corner' },
-  { cat: 'Laboratories', label: 'ICT lab, Secondary block' },
-  { cat: 'Sports', label: 'Athletics training' },
-  { cat: 'Library', label: 'Junior library corner' },
-  { cat: 'Activities', label: 'Founders\u2019 Day assembly' },
-  { cat: 'Classrooms', label: 'Secondary literature class' },
-  { cat: 'Sports', label: 'Swimming lessons' },
+const items: { cat: (typeof categories)[number]; label: string; scene: CampusScene }[] = [
+  { cat: 'Classrooms', label: 'Primary 4 classroom', scene: 'classroom' },
+  { cat: 'Laboratories', label: 'Chemistry lab practical', scene: 'lab' },
+  { cat: 'Sports', label: 'Inter-house football final', scene: 'sports' },
+  { cat: 'Library', label: 'Senior reading room', scene: 'library' },
+  { cat: 'Activities', label: 'Cultural day parade', scene: 'activities' },
+  { cat: 'Classrooms', label: 'Nursery play corner', scene: 'classroom' },
+  { cat: 'Laboratories', label: 'ICT lab, Secondary block', scene: 'ictlab' },
+  { cat: 'Sports', label: 'Athletics training', scene: 'sports' },
+  { cat: 'Library', label: 'Junior library corner', scene: 'library' },
+  { cat: 'Activities', label: 'Founders\u2019 Day assembly', scene: 'activities' },
+  { cat: 'Classrooms', label: 'Secondary literature class', scene: 'classroom' },
+  { cat: 'Sports', label: 'Swimming lessons', scene: 'pool' },
 ]
 
 export default function Gallery() {
@@ -52,10 +53,8 @@ export default function Gallery() {
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {filtered.map((item, i) => (
-            <figure
-              key={item.label + i}
-              className="group relative aspect-square overflow-hidden rounded-xl border border-line bg-gradient-to-br from-violet-500/10 via-surface to-gold-400/10"
-            >
+            <figure key={item.label + i} className="group relative aspect-square overflow-hidden rounded-xl border border-line">
+              <CampusIllustration scene={item.scene} />
               <figcaption className="absolute inset-x-0 bottom-0 bg-void/70 px-3 py-2 text-[11px] text-ink opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
                 {item.label}
               </figcaption>
@@ -64,7 +63,8 @@ export default function Gallery() {
         </div>
 
         <p className="mt-8 font-mono text-xs text-ink-faint">
-          Photography placeholders shown — swap in real campus photos under /public/gallery.
+          Illustrated placeholders shown in the site's own palette — swap in real campus photography under
+          /public/gallery whenever it's ready; the layout and captions already expect that.
         </p>
       </section>
 

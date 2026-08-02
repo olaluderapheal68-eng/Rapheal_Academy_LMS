@@ -96,12 +96,17 @@ already expects that shape, so it's a data-layer swap rather than a rebuild.
 - **Student → Exams** now has a **Past Questions** tab — browse every
   approved exam's full question set for your class, untimed and ungraded,
   separate from the timed "Available now" list.
-- **Gallery & Facilities** now show real visuals instead of blank
-  gradients — custom on-brand illustrations in the site's own palette. I
-  couldn't safely hotlink external stock photos into a downloadable
-  codebase without risking dead links, so these are drawn locally; swap the
-  markup for real campus photos under `/public/gallery` whenever you have
-  them.
+- **Gallery & Facilities show real photographs now**, not illustrations.
+  The first attempt used custom SVG illustrations with `fill="rgb(var(--x))"`
+  — CSS variables referenced directly as raw SVG attributes, which browsers
+  don't reliably resolve, so the tiles rendered blank/black instead of
+  showing anything. Fixed by switching to actual `<img>` tags. Since I can't
+  take real photos of your school and won't fabricate image URLs, these are
+  genuine stock photographs from Lorem Picsum (a long-stable placeholder
+  photo service — real photography, not illustrations, just not campus-
+  specific). Swap any `src` for a real campus photo under `/public/gallery`
+  or `/public/facilities` whenever you have them — same markup, just a
+  different path.
 - **The three admissions forms are real, downloadable PDFs** now (in
   `/public/downloads`, generated with reportlab) instead of inert list
   items — Application Form, Medical & Immunization Form, Tuition Payment
@@ -122,7 +127,7 @@ src/
   components/       Navbar, Footer, PageHero, PortalHeader, PortalPage,
                      DashboardShell, ThemeToggle, SearchModal, ProtectedRoute,
                      AdmissionExamFlow, ExamRunner, QuestionSetViewer,
-                     MessagesInbox, CampusIllustration
+                     MessagesInbox
   context/          ThemeContext, AuthContext, ExamContext,
                      AssignmentContext, MessageContext
   lib/              usePersistentState.ts, shuffleExam.ts, rosters.ts,

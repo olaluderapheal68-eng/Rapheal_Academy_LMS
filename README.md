@@ -96,17 +96,19 @@ already expects that shape, so it's a data-layer swap rather than a rebuild.
 - **Student → Exams** now has a **Past Questions** tab — browse every
   approved exam's full question set for your class, untimed and ungraded,
   separate from the timed "Available now" list.
-- **Gallery & Facilities show real photographs now**, not illustrations.
-  The first attempt used custom SVG illustrations with `fill="rgb(var(--x))"`
-  — CSS variables referenced directly as raw SVG attributes, which browsers
-  don't reliably resolve, so the tiles rendered blank/black instead of
-  showing anything. Fixed by switching to actual `<img>` tags. Since I can't
-  take real photos of your school and won't fabricate image URLs, these are
-  genuine stock photographs from Lorem Picsum (a long-stable placeholder
-  photo service — real photography, not illustrations, just not campus-
-  specific). Swap any `src` for a real campus photo under `/public/gallery`
-  or `/public/facilities` whenever you have them — same markup, just a
-  different path.
+- **Gallery & Facilities now show real, topic-matched school photos.**
+  Earlier attempts used SVG illustrations with a browser-compatibility bug
+  (blank tiles), then generic non-matching stock photos. This time each
+  photo was found via an actual web search — a real Wikimedia Commons
+  filename I verified exists, not a guessed URL — so a "Science
+  laboratories" card genuinely shows a school physics lab, "Sports
+  facilities" shows an actual football field, "Hostel" a real school
+  dormitory, "Transportation" a real school bus, and so on
+  (`src/lib/wikimedia.ts`). URLs use Wikimedia's own `Special:FilePath`
+  hotlinking endpoint. Most of these photos are CC BY / CC BY-SA, which
+  requires attribution — there's a credit line under both pages. Swap any
+  `file` value for a real campus photo under `/public/gallery` or
+  `/public/facilities` whenever you have one.
 - **The three admissions forms are real, downloadable PDFs** now (in
   `/public/downloads`, generated with reportlab) instead of inert list
   items — Application Form, Medical & Immunization Form, Tuition Payment
@@ -131,7 +133,8 @@ src/
   context/          ThemeContext, AuthContext, ExamContext,
                      AssignmentContext, MessageContext
   lib/              usePersistentState.ts, shuffleExam.ts, rosters.ts,
-                     children.ts (parent-portal data)
+                     children.ts (parent-portal data), wikimedia.ts (real
+                     Gallery/Facilities photos)
   pages/            Public pages + Login
   pages/dashboards/ Dashboard home per role
   pages/student/    Student portal's 7 inner pages

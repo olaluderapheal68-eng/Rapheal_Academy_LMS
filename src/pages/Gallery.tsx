@@ -2,26 +2,23 @@ import { useState } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PageHero from '@/components/PageHero'
+import { wm, schoolPhotos } from '@/lib/wikimedia'
 
 const categories = ['All', 'Classrooms', 'Laboratories', 'Sports', 'Library', 'Activities'] as const
 
-// Real photographs from Lorem Picsum (a stable stock-photo placeholder
-// service — actual photography, not illustrations). Each seed is fixed so
-// the same photo always shows for the same slot. Swap any `src` for a real
-// campus photo under /public/gallery/ whenever you have one — same markup.
-const items: { cat: (typeof categories)[number]; label: string; seed: string }[] = [
-  { cat: 'Classrooms', label: 'Primary 4 classroom', seed: 'rapheal-classroom-1' },
-  { cat: 'Laboratories', label: 'Chemistry lab practical', seed: 'rapheal-lab-1' },
-  { cat: 'Sports', label: 'Inter-house football final', seed: 'rapheal-sports-1' },
-  { cat: 'Library', label: 'Senior reading room', seed: 'rapheal-library-1' },
-  { cat: 'Activities', label: 'Cultural day parade', seed: 'rapheal-activities-1' },
-  { cat: 'Classrooms', label: 'Nursery play corner', seed: 'rapheal-classroom-2' },
-  { cat: 'Laboratories', label: 'ICT lab, Secondary block', seed: 'rapheal-lab-2' },
-  { cat: 'Sports', label: 'Athletics training', seed: 'rapheal-sports-2' },
-  { cat: 'Library', label: 'Junior library corner', seed: 'rapheal-library-2' },
-  { cat: 'Activities', label: 'Founders\u2019 Day assembly', seed: 'rapheal-activities-2' },
-  { cat: 'Classrooms', label: 'Secondary literature class', seed: 'rapheal-classroom-3' },
-  { cat: 'Sports', label: 'Swimming lessons', seed: 'rapheal-sports-3' },
+const items: { cat: (typeof categories)[number]; label: string; file: string }[] = [
+  { cat: 'Classrooms', label: 'A Secondary classroom in session', file: schoolPhotos.classroom1 },
+  { cat: 'Laboratories', label: 'Physics practical in progress', file: schoolPhotos.scienceLab },
+  { cat: 'Sports', label: 'The football field on match day', file: schoolPhotos.footballField1 },
+  { cat: 'Library', label: 'Quiet reading time in the library', file: schoolPhotos.library1 },
+  { cat: 'Activities', label: 'Cultural day performance', file: schoolPhotos.culturalDay },
+  { cat: 'Classrooms', label: 'A well-lit classroom', file: schoolPhotos.classroom2 },
+  { cat: 'Laboratories', label: 'Students in the ICT lab', file: schoolPhotos.ictLab },
+  { cat: 'Sports', label: 'Football field, wide view', file: schoolPhotos.footballField2 },
+  { cat: 'Library', label: 'Students reading at the library tables', file: schoolPhotos.library2 },
+  { cat: 'Activities', label: 'Founders\u2019 Day assembly', file: schoolPhotos.culturalDay },
+  { cat: 'Classrooms', label: 'Students learning together', file: schoolPhotos.classroom3 },
+  { cat: 'Sports', label: 'The school swimming pool', file: schoolPhotos.swimmingPool },
 ]
 
 export default function Gallery() {
@@ -58,7 +55,7 @@ export default function Gallery() {
           {filtered.map((item, i) => (
             <figure key={item.label + i} className="group relative aspect-square overflow-hidden rounded-xl border border-line bg-surface">
               <img
-                src={`https://picsum.photos/seed/${item.seed}/600/600`}
+                src={wm(item.file, 700)}
                 alt={item.label}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -71,8 +68,8 @@ export default function Gallery() {
         </div>
 
         <p className="mt-8 font-mono text-xs text-ink-faint">
-          Stock photography shown as a placeholder — swap in real campus photos under /public/gallery
-          whenever they're ready; the layout and captions already expect that.
+          Representative school photography from Wikimedia Commons contributors (CC BY / CC BY-SA), shown
+          as a placeholder — swap in real Rapheal Academy photos under /public/gallery whenever ready.
         </p>
       </section>
 
